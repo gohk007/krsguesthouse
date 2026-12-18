@@ -25,9 +25,39 @@ export const pageMetadata = {
       "See photos of rooms, parking and surroundings at KRS Guest House near Sigandur Chowdeshwari Temple before you book your stay.",
   },
   "/how-to-reach-sigandur": {
-    title: "How to Reach Sigandur from Bengaluru, Shivamogga, Sagar",
+    title: "How to Reach Sigandur | Routes & Directions",
     description:
-      "Route, distance and travel time to Sigandur Chowdeshwari Temple from Bengaluru, Shivamogga and Sagar, plus where to stay nearby.",
+      "Plan a route to Sigandur from Bengaluru, Shivamogga or Sagar. Open live directions and check current road conditions before travelling.",
+  },
+  "/trip-planner": {
+    title: "Sigandur Trip Planner | KRS Guest House",
+    description:
+      "Plan a route to Sigandur from Bengaluru, Shivamogga, Sagar and nearby places. Open live Google Maps directions and enquire about rooms.",
+  },
+  "/stay-near-jog-falls": {
+    title: "Jog Falls and Sigandur Trip Guide | KRS Guest House",
+    description:
+      "KRS Guest House is in Sigandur, not at Jog Falls. Check live directions between the falls and Sigandur before planning your stay.",
+  },
+  "/kollur-mookambika-to-sigandur": {
+    title: "Kollur Mookambika to Sigandur | Route Guide",
+    description:
+      "Plan a journey from Kollur Mookambika Temple to KRS Guest House in Sigandur with live directions and arrival information.",
+  },
+  "/kodachadri-trek-stay": {
+    title: "Kodachadri Trip Planning | Stay in Sigandur",
+    description:
+      "Check live directions from your Kodachadri starting point to KRS Guest House in Sigandur and confirm local trek access.",
+  },
+  "/murudeshwara-to-sigandur": {
+    title: "Murudeshwara to Sigandur | Route Guide",
+    description:
+      "Check current directions from Murudeshwara to KRS Guest House in Sigandur using the supplied map pin.",
+  },
+  "/vadanbailu-padmavathi-jain-temple-to-sigandur": {
+    title: "Vadanbailu Jain Temple to Sigandur | Route Guide",
+    description:
+      "Plan a route from Shri Vadanbailu Padmavathi Jain Temple to KRS Guest House in Sigandur using its exact map pin.",
   },
   "/attraction": {
     title: "Places to Visit Near Sigandur, Karnataka",

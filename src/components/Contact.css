@@ -6,16 +6,16 @@
    ===================================================== */
 
 .contact-page {
-  --ink: #0e2a26;
-  --forest: #0b3b36;
-  --forest-2: #0f4a43;
-  --mist: #f3f6f1;
-  --paper: #fffdf8;
-  --line: #dfe6dc;
-  --muted: #5d716c;
-  --turmeric: #e3a72f;
-  --turmeric-deep: #b57f10;
-  --leaf: #1f7a63;
+  --ink: #172033;
+  --forest: #164e63;
+  --forest-2: #155e75;
+  --mist: #f5f7f8;
+  --paper: #ffffff;
+  --line: #dbe4ea;
+  --muted: #64748b;
+  --turmeric: #d97706;
+  --turmeric-deep: #b45309;
+  --leaf: #0891b2;
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Figtree", "Roboto", system-ui, -apple-system, Arial, sans-serif;
 

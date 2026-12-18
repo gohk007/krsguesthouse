@@ -6,13 +6,13 @@
 * { box-sizing: border-box; }
 
 .attractions-page {
-  --deep: #0c2b24;
-  --forest: #1f5b41;
-  --gold: #d9a63a;
-  --gold-soft: #f2d489;
-  --mist: #eef3ee;
-  --ink: #1d2e26;
-  --muted: #64746b;
+  --deep: #164e63;
+  --forest: #155e75;
+  --gold: #d97706;
+  --gold-soft: #f59e0b;
+  --mist: #f5f7f8;
+  --ink: #172033;
+  --muted: #64748b;
   --serif: "Noto Serif Kannada", "Tunga", serif;
   --sans: "Noto Sans Kannada", "Tunga", "Nirmala UI", Arial, sans-serif;
 

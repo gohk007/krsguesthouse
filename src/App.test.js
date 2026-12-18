@@ -21,4 +21,10 @@ test('includes route metadata for the main routed pages', () => {
   expect(pageMetadata['/rooms']).toMatchObject({
     title: expect.stringContaining('Location'),
   });
+  expect(pageMetadata['/trip-planner']).toMatchObject({
+    title: expect.stringContaining('Trip Planner'),
+  });
+  expect(pageMetadata['/kollur-mookambika-to-sigandur']).toMatchObject({
+    title: expect.stringContaining('Kollur Mookambika'),
+  });
 });
