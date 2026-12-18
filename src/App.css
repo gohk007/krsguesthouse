@@ -5,11 +5,11 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   margin: 0;
   padding: 0;
-  background-color: #f4f4f9;
-  color: #1f2933;
+  background-color: var(--theme-background);
+  color: var(--theme-ink);
   line-height: 1.5;
 }
 
@@ -18,7 +18,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #005fcc;
+  outline: 3px solid var(--theme-primary-light);
   outline-offset: 3px;
 }
 
@@ -35,11 +35,11 @@ textarea {
 }
 
 h2 {
-  color: #007b5e;
+  color: var(--theme-primary-dark);
 }
 
 .App {
-  font-family: Arial, sans-serif;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   text-align: center;
 }
 

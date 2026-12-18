@@ -22,6 +22,8 @@ const Icon = ({ name }) => {
       return <svg {...p}><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /><path d="M9.5 10a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5" /><path d="M12 16.5h.01" /></svg>;
     case "details":
       return <svg {...p}><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>;
+    case "trip":
+      return <svg {...p}><path d="M3 7h12" /><path d="M11 3l4 4-4 4" /><path d="M21 17H9" /><path d="M13 13l-4 4 4 4" /></svg>;
     default:
       return null;
   }
@@ -39,6 +41,7 @@ const Header = () => {
       { path: "/contact", label: "Book Now", id: "contact" },
       { path: "/attraction", label: "Attractions", id: "attraction" },
       { path: "/enquiry", label: "Enquiry", id: "enquiry" },
+      { path: "/trip-planner", label: "Trip Planner", id: "trip" },
       { path: "/policies", label: "Know Before You Stay", id: "details" },
     ],
     []

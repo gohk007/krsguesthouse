@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap");
 
 .site-footer {
-  --green-950: #022c22;
-  --green-900: #033c2d;
-  --green-800: #064e3b;
-  --green-700: #0b6b50;
-  --gold: #dca94b;
-  --gold-light: #f3d58a;
+  --green-950: #083344;
+  --green-900: #164e63;
+  --green-800: #155e75;
+  --green-700: #0891b2;
+  --gold: #d97706;
+  --gold-light: #f59e0b;
   --white: #ffffff;
   --text: rgba(255, 255, 255, 0.72);
   --muted: rgba(255, 255, 255, 0.5);
@@ -381,6 +381,7 @@
 }
 .footer-connect__heading h2 {
   margin: 0 0 4px;
+  color: var(--white);
   font-family: var(--serif);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 600;

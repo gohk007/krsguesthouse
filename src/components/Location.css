@@ -3,17 +3,17 @@
 ========================================================= */
 
 .location {
-  --primary: #064e3b;
-  --primary-dark: #033c2d;
-  --primary-light: #0b6b50;
-  --gold: #dca94b;
-  --gold-deep: #8a6414; /* AA-contrast gold for small text */
-  --cream: #fffaf0;
+  --primary: #155e75;
+  --primary-dark: #164e63;
+  --primary-light: #0891b2;
+  --gold: #d97706;
+  --gold-deep: #92400e; /* AA-contrast gold for small text */
+  --cream: #fff7ed;
   --white: #ffffff;
-  --text-dark: #18352c;
-  --text: #42574f;
-  --muted: #5d6f68;
-  --border: rgba(6, 78, 59, 0.12);
+  --text-dark: #172033;
+  --text: #475569;
+  --muted: #64748b;
+  --border: rgba(21, 94, 117, 0.12);
   --shadow-sm: 0 2px 10px rgba(3, 60, 45, 0.06);
   --shadow-md: 0 14px 34px rgba(3, 60, 45, 0.11);
 
@@ -128,7 +128,7 @@
 }
 
 /* Section heading */
-.section-heading {
+.location .section-heading {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -145,7 +145,7 @@
   background: linear-gradient(145deg, rgba(6, 78, 59, 0.1), rgba(220, 169, 75, 0.1));
   font-size: 22px;
 }
-.section-heading span {
+.location .section-heading span {
   display: block;
   margin-bottom: 3px;
   color: var(--gold-deep);
@@ -153,7 +153,7 @@
   font-weight: 700;
   letter-spacing: 2.4px;
 }
-.section-heading h2 {
+.location .section-heading h2 {
   margin: 0;
   color: var(--primary-dark);
   font-size: 27px;
@@ -636,9 +636,9 @@
 
   .location-content { gap: 52px; }
 
-  .section-heading { gap: 12px; margin-bottom: 18px; }
+  .location .section-heading { gap: 12px; margin-bottom: 18px; }
   .heading-icon { width: 44px; height: 44px; border-radius: 12px; font-size: 19px; }
-  .section-heading h2 { font-size: 22px; }
+  .location .section-heading h2 { font-size: 22px; }
 
   .room-card { gap: 14px; padding: 16px; border-radius: 16px; }
   .room-card::before { top: 16px; bottom: 16px; }
