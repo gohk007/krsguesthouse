@@ -6,11 +6,11 @@
 .site-header,
 .mobile-drawer,
 .menu-overlay {
-  --forest: #064e3b;
-  --forest-deep: #032e23;
-  --gold: #dca94b;
-  --gold-soft: #f3d58a;
-  --mist: #cfe3db;
+  --forest: #155e75;
+  --forest-deep: #164e63;
+  --gold: #d97706;
+  --gold-soft: #f59e0b;
+  --mist: #dbeafe;
   --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 

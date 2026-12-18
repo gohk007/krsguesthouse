@@ -15,8 +15,6 @@ const PHONE = "+919448734152";
 const DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=K.R.S+Guest+House+Sigandur";
 
-// Holiday season: 20 Dec 2026 to 5 Jan 2027 (IST). Update these dates each year.
-// The banner shows "almost here" copy before the start, "on now" copy during, then hides itself.
 const SEASON_START = new Date("2026-12-11T00:00:00+05:30");
 const SEASON_END = new Date("2027-01-05T23:59:59+05:30");
 
@@ -66,7 +64,6 @@ const Home = () => {
 
   return (
    <main className={`home-page ${season ? "is-holiday" : ""}`}>
-      {/* HOLIDAY SEASON BANNER */}
       {season && showBanner && (
         <aside className="home-page-season" role="region" aria-label="Holiday season notice">
           <span className="home-page-season-glow" aria-hidden="true" />
@@ -79,13 +76,6 @@ const Home = () => {
               Rooms fill up fast through December and New Year. Book early to get the room you want.
             </p>
             <div className="home-page-season-actions">
-              <Link
-                to="/enquiry"
-                className="home-page-btn home-page-btn-gold home-page-btn-sm"
-                onClick={() => trackEvent("booking", "click", "season_banner_enquiry")}
-              >
-                Reserve your room
-              </Link>
               <a
                 href={`tel:${PHONE}`}
                 className="home-page-season-call"
@@ -110,9 +100,10 @@ const Home = () => {
       <section className="home-page-hero">
         <div className="home-page-hero-media">
           <img
+            key={IMAGES[selected]}
             src={IMAGES[selected]}
             alt="K.R.S Guest House"
-            className="home-page-hero-image"
+            className={`home-page-hero-image ${selected === 1 ? "home-page-hero-image--portrait" : ""}`}
             width="1600"
             height="900"
             loading={selected === 0 ? "eager" : "lazy"}
@@ -154,19 +145,35 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="home-page-thumbs">
-          {IMAGES.map((image, index) => (
-            <button
-              key={image}
-              type="button"
-              className={`home-page-thumb ${selected === index ? "is-active" : ""}`}
-              onClick={() => setSelected(index)}
-              aria-label={`View guest house image ${index + 1}`}
-              aria-current={selected === index}
-            >
-              <img src={image} alt="" width="90" height="62" loading="lazy" decoding="async" />
-            </button>
-          ))}
+        <div className="home-page-carousel-controls" aria-label="Guest house image carousel">
+          <button
+            type="button"
+            className="home-page-carousel-arrow home-page-carousel-prev"
+            onClick={() => setSelected((selected - 1 + IMAGES.length) % IMAGES.length)}
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
+          <div className="home-page-carousel-dots">
+            {IMAGES.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                className={`home-page-carousel-dot ${selected === index ? "is-active" : ""}`}
+                onClick={() => setSelected(index)}
+                aria-label={`View guest house image ${index + 1}`}
+                aria-current={selected === index}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="home-page-carousel-arrow home-page-carousel-next"
+            onClick={() => setSelected((selected + 1) % IMAGES.length)}
+            aria-label="Next image"
+          >
+            ›
+          </button>
         </div>
       </section>
 
@@ -247,6 +254,20 @@ const Home = () => {
               referrerPolicy="no-referrer-when-downgrade"
               title="K.R.S Guest House location map"
             />
+            <div className="home-page-map-mobile-bar">
+              <span>
+                <strong>Sigandur, Karnataka</strong>
+                <small>350 m from the temple</small>
+              </span>
+              <a
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("navigation", "click", "get_directions_mobile_map")}
+              >
+                Directions
+              </a>
+            </div>
           </div>
         </div>
       </section>

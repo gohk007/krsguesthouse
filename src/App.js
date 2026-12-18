@@ -23,13 +23,19 @@ const Contact = React.lazy(() => import("./components/Contact"));
 const Location = React.lazy(() => import("./components/Location"));
 const AttractionsList = React.lazy(() => import("./components/attraction"));
 const Details = React.lazy(() => import("./components/Details"));
+const TripPlanner = React.lazy(() => import("./components/TripPlanner"));
+const RouteGuidePage = React.lazy(() =>
+  import("./components/TripPlanner").then((module) => ({
+    default: module.RouteGuidePage,
+  }))
+);
 
 function PageMetadata() {
   const location = useLocation();
 
   React.useEffect(() => {
     const metadata = getRouteMetadata(location.pathname);
-    const canonicalUrl = `https://krsguesthouse.com${location.pathname}`;
+    const canonicalUrl = metadata.canonical;
 
     document.title = metadata.title;
 
@@ -137,6 +143,22 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/policies" element={<Details />} />
             <Route path="/enquiry" element={<Enquiry />} />
+            <Route path="/trip-planner" element={<TripPlanner />} />
+            <Route path="/how-to-reach-sigandur" element={<RouteGuidePage />} />
+            <Route path="/stay-near-jog-falls" element={<RouteGuidePage />} />
+            <Route
+              path="/kollur-mookambika-to-sigandur"
+              element={<RouteGuidePage />}
+            />
+            <Route path="/kodachadri-trek-stay" element={<RouteGuidePage />} />
+            <Route
+              path="/murudeshwara-to-sigandur"
+              element={<RouteGuidePage />}
+            />
+            <Route
+              path="/vadanbailu-padmavathi-jain-temple-to-sigandur"
+              element={<RouteGuidePage />}
+            />
           </Routes>
         </React.Suspense>
 

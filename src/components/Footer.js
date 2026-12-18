@@ -21,6 +21,7 @@ const navigationLinks = [
   { label: "Rooms", href: "/rooms" },
   { label: "Book now", href: "/contact" },
   { label: "Enquiry", href: "/enquiry" },
+  { label: "Trip Planner", href: "/trip-planner" },
 ];
 
 const Footer = React.memo(function Footer() {
