@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import "./TripPlanner.css";
 
-const GUEST_HOUSE = "KRS Guest House, Sigandur, Karnataka, India";
+const GUEST_HOUSE = "KRS Guest House, Siganduru, Karnataka, India";
 const MURUDESHWAR = "14.0946142, 74.4882493";
 const MURUDESHWAR_MAP =
   "https://www.google.com/maps/place/Murdeshwar,+Karnataka/@14.0920304,74.4720909,14z/data=!3m1!4b1!4m6!3m5!1s0x3bbc46d192e0edad:0x87c516bd6653efe1!8m2!3d14.0946142!4d74.4882493!16s%2Fm%2F02q6116?entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D";
@@ -28,10 +28,10 @@ const origins = [
 ];
 
 const destinations = [
-  { label: "KRS Guest House, Sigandur", value: GUEST_HOUSE },
+  { label: "KRS Guest House, Siganduru", value: GUEST_HOUSE },
   {
-    label: "Sigandur Chowdeshwari Temple",
-    value: "Sigandur Chowdeshwari Temple, Sigandur, Karnataka, India",
+    label: "Siganduru Chowdeshwari Temple",
+    value: "Siganduru Chowdeshwari Temple, Siganduru, Karnataka, India",
   },
   { label: "Murudeshwara", value: MURUDESHWAR },
   { label: "Jog Falls", value: "Jog Falls, Karnataka, India" },
@@ -48,49 +48,49 @@ const destinations = [
 
 const routeGuides = [
   {
-    path: "/how-to-reach-sigandur",
-    title: "How to reach Sigandur",
+    path: "/how-to-reach-siganduru",
+    title: "How to reach Siganduru",
     summary:
-      "Open directions to Sigandur from Bengaluru, Shivamogga or Sagar. Choose your exact starting point for a current route.",
+      "Open directions to Siganduru from Bengaluru, Shivamogga or Sagar. Choose your exact starting point for a current route.",
   },
   {
     path: "/stay-near-jog-falls",
-    title: "Jog Falls and Sigandur",
+    title: "Jog Falls and Siganduru",
     summary:
-      "KRS Guest House is in Sigandur. Compare the live route from Jog Falls before planning both stops in one trip.",
+      "KRS Guest House is in Siganduru. Compare the live route from Jog Falls before planning both stops in one trip.",
   },
   {
-    path: "/kollur-mookambika-to-sigandur",
-    title: "Kollur Mookambika to Sigandur",
+    path: "/kollur-mookambika-to-siganduru",
+    title: "Kollur Mookambika to Siganduru",
     summary:
-      "Check directions from Kollur Mookambika Temple to KRS Guest House in Sigandur.",
+      "Check directions from Kollur Mookambika Temple to KRS Guest House in Siganduru.",
   },
   {
     path: "/kodachadri-trek-stay",
     title: "Kodachadri trip planning",
     summary:
-      "Check the route between Kodachadri and Sigandur and confirm local access details for your plans.",
+      "Check the route between Kodachadri and Siganduru and confirm local access details for your plans.",
   },
   {
-    path: "/murudeshwara-to-sigandur",
-    title: "Murudeshwara to Sigandur",
+    path: "/murudeshwara-to-siganduru",
+    title: "Murudeshwara to Siganduru",
     summary:
       "Open directions from the supplied Murudeshwar location pin to KRS Guest House.",
   },
   {
-    path: "/vadanbailu-padmavathi-jain-temple-to-sigandur",
-    title: "Vadanbailu Jain Temple to Sigandur",
+    path: "/vadanbailu-padmavathi-jain-temple-to-siganduru",
+    title: "Vadanbailu Jain Temple to Siganduru",
     summary:
       "Use the supplied temple location pin to check directions to KRS Guest House.",
   },
 ];
 
 const guideDetails = {
-  "/how-to-reach-sigandur": {
+  "/how-to-reach-siganduru": {
     eyebrow: "TRAVEL GUIDE",
-    title: "How to reach Sigandur",
+    title: "How to reach Siganduru",
     description:
-      "Plan a route to Sigandur from Bengaluru, Shivamogga or Sagar. Use live directions for your exact starting point because route choice and travel time can change.",
+      "Plan a route to Siganduru from Bengaluru, Shivamogga or Sagar. Use live directions for your exact starting point because route choice and travel time can change.",
     origin: "",
     directionsLabel: "Choose your starting point",
     sections: [
@@ -99,8 +99,8 @@ const guideDetails = {
         text: "Choose Bengaluru, Shivamogga or Sagar in the trip planner, or enter your exact starting point in Google Maps. The suggested roads and arrival time depend on your departure point and current conditions.",
       },
       {
-        heading: "Arriving in Sigandur",
-        text: "KRS Guest House is in Sigandur, Sagar taluk, Shivamogga district. The guest house is about 350 metres from Sigandur Chowdeshwari Temple. Open the map for the final approach to the property.",
+        heading: "Arriving in Siganduru",
+        text: "KRS Guest House is in Siganduru, Sagar taluk, Shivamogga district. The guest house is about 350 metres from Siganduru Chowdeshwari Temple. Open the map for the final approach to the property.",
       },
       {
         heading: "Before you leave",
@@ -109,42 +109,42 @@ const guideDetails = {
     ],
   },
   "/stay-near-jog-falls": {
-    eyebrow: "JOG FALLS & SIGANDUR",
-    title: "Planning Jog Falls and Sigandur in one trip?",
+    eyebrow: "JOG FALLS & SIGANDURU",
+    title: "Planning Jog Falls and Siganduru in one trip?",
     description:
-      "KRS Guest House is located in Sigandur, not at Jog Falls. Check current directions between the falls and the guest house before planning an overnight stop.",
+      "KRS Guest House is located in Siganduru, not at Jog Falls. Check current directions between the falls and the guest house before planning an overnight stop.",
     origin: "Jog Falls, Karnataka, India",
     directionsLabel: "Directions from Jog Falls to KRS Guest House",
     sections: [
       {
         heading: "Check the journey before booking",
-        text: "Jog Falls and Sigandur are separate destinations. Use live directions from your chosen point at Jog Falls to KRS Guest House in Sigandur to decide whether the route fits your itinerary.",
+        text: "Jog Falls and Siganduru are separate destinations. Use live directions from your chosen point at Jog Falls to KRS Guest House in Siganduru to decide whether the route fits your itinerary.",
       },
       {
         heading: "Plan for changing conditions",
         text: "Route options and travel times can vary with road conditions and the time of travel. Check current navigation and local updates rather than relying on a fixed estimate.",
       },
       {
-        heading: "Stay in Sigandur",
+        heading: "Stay in Siganduru",
         text: "KRS Guest House offers rooms for up to 2, 4 or 6 guests, with attached bathrooms, hot water and free parking. Contact the property to confirm availability and current rates.",
       },
     ],
   },
-  "/kollur-mookambika-to-sigandur": {
-    eyebrow: "KOLLUR TO SIGANDUR",
-    title: "Travel from Kollur Mookambika Temple to Sigandur",
+  "/kollur-mookambika-to-siganduru": {
+    eyebrow: "KOLLUR TO SIGANDURU",
+    title: "Travel from Kollur Mookambika Temple to Siganduru",
     description:
-      "Plan a journey from Kollur Mookambika Temple to KRS Guest House in Sigandur with live directions and practical arrival information.",
+      "Plan a journey from Kollur Mookambika Temple to KRS Guest House in Siganduru with live directions and practical arrival information.",
     origin: "Kollur Mookambika Temple, Kollur, Karnataka, India",
     directionsLabel: "Directions from Kollur to KRS Guest House",
     sections: [
       {
         heading: "Open a current route",
-        text: "Set Kollur Mookambika Temple as your starting point and KRS Guest House, Sigandur as your destination in Google Maps. Confirm the route and travel conditions on the day of your visit.",
+        text: "Set Kollur Mookambika Temple as your starting point and KRS Guest House, Siganduru as your destination in Google Maps. Confirm the route and travel conditions on the day of your visit.",
       },
       {
-        heading: "Arrival in Sigandur",
-        text: "KRS Guest House is in Sigandur, Sagar taluk, Shivamogga district, about 350 metres from Sigandur Chowdeshwari Temple. Use the destination pin for the final approach.",
+        heading: "Arrival in Siganduru",
+        text: "KRS Guest House is in Siganduru, Sagar taluk, Shivamogga district, about 350 metres from Siganduru Chowdeshwari Temple. Use the destination pin for the final approach.",
       },
       {
         heading: "Check room availability",
@@ -154,15 +154,15 @@ const guideDetails = {
   },
   "/kodachadri-trek-stay": {
     eyebrow: "KODACHADRI TRIP PLANNING",
-    title: "Planning a Kodachadri trip with a stay in Sigandur",
+    title: "Planning a Kodachadri trip with a stay in Siganduru",
     description:
-      "KRS Guest House is in Sigandur. Check live directions from your Kodachadri starting point and confirm trek access and local conditions before choosing your stay.",
+      "KRS Guest House is in Siganduru. Check live directions from your Kodachadri starting point and confirm trek access and local conditions before choosing your stay.",
     origin: "Kodachadri, Karnataka, India",
     directionsLabel: "Directions from Kodachadri to KRS Guest House",
     sections: [
       {
         heading: "Check the distance for your itinerary",
-        text: "Kodachadri routes and trek starting points can differ. Enter the exact trailhead or location you plan to use in Google Maps, then compare the live route to KRS Guest House in Sigandur.",
+        text: "Kodachadri routes and trek starting points can differ. Enter the exact trailhead or location you plan to use in Google Maps, then compare the live route to KRS Guest House in Siganduru.",
       },
       {
         heading: "Confirm local access",
@@ -174,11 +174,11 @@ const guideDetails = {
       },
     ],
   },
-  "/murudeshwara-to-sigandur": {
-    eyebrow: "MURUDESHWARA TO SIGANDUR",
-    title: "Travel from Murudeshwara to Sigandur",
+  "/murudeshwara-to-siganduru": {
+    eyebrow: "MURUDESHWARA TO SIGANDURU",
+    title: "Travel from Murudeshwara to Siganduru",
     description:
-      "Check current directions from Murudeshwara to KRS Guest House in Sigandur. Route choices and travel times can change with road conditions.",
+      "Check current directions from Murudeshwara to KRS Guest House in Siganduru. Route choices and travel times can change with road conditions.",
     origin: MURUDESHWAR,
     mapPinUrl: MURUDESHWAR_MAP,
     mapPinLabel: "View the Murudeshwar map pin",
@@ -186,11 +186,11 @@ const guideDetails = {
     sections: [
       {
         heading: "Use live directions",
-        text: "Open the current route from Murudeshwara to KRS Guest House in Sigandur. Confirm the route and travel conditions on the day of your journey rather than relying on a fixed estimate.",
+        text: "Open the current route from Murudeshwara to KRS Guest House in Siganduru. Confirm the route and travel conditions on the day of your journey rather than relying on a fixed estimate.",
       },
       {
-        heading: "Arriving in Sigandur",
-        text: "KRS Guest House is in Sigandur, Sagar taluk, Shivamogga district, about 350 metres from Sigandur Chowdeshwari Temple.",
+        heading: "Arriving in Siganduru",
+        text: "KRS Guest House is in Siganduru, Sagar taluk, Shivamogga district, about 350 metres from Siganduru Chowdeshwari Temple.",
       },
       {
         heading: "Ask about rooms",
@@ -198,11 +198,11 @@ const guideDetails = {
       },
     ],
   },
-  "/vadanbailu-padmavathi-jain-temple-to-sigandur": {
-    eyebrow: "VADANBAILU TO SIGANDUR",
-    title: "Shri Vadanbailu Padmavathi Jain Temple to Sigandur",
+  "/vadanbailu-padmavathi-jain-temple-to-siganduru": {
+    eyebrow: "VADANBAILU TO SIGANDURU",
+    title: "Shri Vadanbailu Padmavathi Jain Temple to Siganduru",
     description:
-      "Plan a route from Shri Vadanbailu Padmavathi Jain Temple to KRS Guest House in Sigandur using the exact temple pin provided.",
+      "Plan a route from Shri Vadanbailu Padmavathi Jain Temple to KRS Guest House in Siganduru using the exact temple pin provided.",
     origin: VADANBAILU_TEMPLE,
     mapPinUrl: VADANBAILU_TEMPLE_MAP,
     mapPinLabel: "View the exact temple pin",
@@ -214,8 +214,8 @@ const guideDetails = {
         text: "The route uses the Google Maps pin for Shri Vadanbailu Padmavathi Jain Temple at 14.2131376, 74.7657482. Check the current route and road conditions before travelling.",
       },
       {
-        heading: "Arriving in Sigandur",
-        text: "KRS Guest House is in Sigandur, Sagar taluk, Shivamogga district, about 350 metres from Sigandur Chowdeshwari Temple.",
+        heading: "Arriving in Siganduru",
+        text: "KRS Guest House is in Siganduru, Sagar taluk, Shivamogga district, about 350 metres from Siganduru Chowdeshwari Temple.",
       },
       {
         heading: "Check room availability",
@@ -260,7 +260,7 @@ function TripPlanner() {
     <main className="trip-planner-page">
       <header className="travel-hero">
         <p className="travel-eyebrow">SIGANDUR TRAVEL PLANNER</p>
-        <h1>Plan your route to Sigandur</h1>
+        <h1>Plan your route to Siganduru</h1>
         <p>
           Choose where you are starting and where you want to go. Open live
           driving directions, then check current road conditions before travel.
@@ -345,7 +345,7 @@ function TripPlanner() {
       <section className="route-guides" aria-labelledby="route-guides-title">
         <div className="travel-section-heading">
           <p className="travel-eyebrow">LOCAL ROUTE INFORMATION</p>
-          <h2 id="route-guides-title">Plan your Sigandur visit</h2>
+          <h2 id="route-guides-title">Plan your Siganduru visit</h2>
           <p>
             Choose a guide for your journey. Each one opens live directions
             instead of relying on fixed travel-time estimates.
@@ -370,9 +370,9 @@ function TripPlanner() {
       <section className="planner-local-facts" aria-labelledby="local-facts-title">
         <div>
           <p className="travel-eyebrow">KRS GUEST HOUSE</p>
-          <h2 id="local-facts-title">A place to stay in Sigandur</h2>
+          <h2 id="local-facts-title">A place to stay in Siganduru</h2>
           <p>
-            KRS Guest House is about 350 metres from Sigandur Chowdeshwari
+            KRS Guest House is about 350 metres from Siganduru Chowdeshwari
             Temple. Rooms accommodate up to 2, 4 or 6 guests, with attached
             bathrooms, hot water and free parking.
           </p>
