@@ -29,6 +29,7 @@ const RouteGuidePage = React.lazy(() =>
     default: module.RouteGuidePage,
   }))
 );
+const NotFound = React.lazy(() => import("./components/NotFound"));
 
 function PageMetadata() {
   const location = useLocation();
@@ -38,6 +39,7 @@ function PageMetadata() {
     const canonicalUrl = metadata.canonical;
 
     document.title = metadata.title;
+    document.documentElement.lang = metadata.language || "en-IN";
 
     const setMeta = (selector, attribute, content) => {
       const element = document.querySelector(selector);
@@ -57,19 +59,33 @@ function PageMetadata() {
     };
 
     setMeta('meta[name="description"]', "content", metadata.description);
-    setMeta('meta[name="keywords"]', "content", metadata.keywords);
+    setMeta(
+      'meta[name="robots"]',
+      "content",
+      metadata.robots ||
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    );
     setMeta('meta[property="og:type"]', "content", "website");
     setMeta('meta[property="og:title"]', "content", metadata.title);
     setMeta('meta[property="og:description"]', "content", metadata.description);
-    setMeta('meta[property="og:url"]', "content", canonicalUrl);
     setMeta('meta[property="og:image"]', "content", metadata.image);
+    setMeta('meta[property="og:image:alt"]', "content", metadata.imageAlt);
+    setMeta('meta[property="og:image:type"]', "content", metadata.imageType);
     setMeta('meta[name="twitter:title"]', "content", metadata.title);
     setMeta('meta[name="twitter:description"]', "content", metadata.description);
-    setMeta('meta[name="twitter:url"]', "content", canonicalUrl);
     setMeta('meta[name="twitter:image"]', "content", metadata.image);
+    setMeta('meta[name="twitter:image:alt"]', "content", metadata.imageAlt);
 
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", canonicalUrl);
+    if (canonicalUrl) {
+      setMeta('meta[property="og:url"]', "content", canonicalUrl);
+      setMeta('meta[name="twitter:url"]', "content", canonicalUrl);
+      if (canonical) canonical.setAttribute("href", canonicalUrl);
+    } else {
+      document.querySelector('meta[property="og:url"]')?.remove();
+      document.querySelector('meta[name="twitter:url"]')?.remove();
+      canonical?.remove();
+    }
 
     const schemaId = "route-breadcrumb-schema";
     const schema = document.getElementById(schemaId) || document.createElement("script");
@@ -85,7 +101,7 @@ function PageMetadata() {
           name: "Home",
           item: "https://krsguesthouse.com/",
         },
-        ...(location.pathname !== "/"
+        ...(canonicalUrl
           ? [{
               "@type": "ListItem",
               position: 2,
@@ -159,6 +175,7 @@ function App() {
               path="/vadanbailu-padmavathi-jain-temple-to-sigandur"
               element={<RouteGuidePage />}
             />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </React.Suspense>
 

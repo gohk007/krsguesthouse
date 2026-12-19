@@ -1,31 +1,24 @@
 const SITE = "https://krsguesthouse.com";
-const DEFAULT_IMAGE = `${SITE}/bridge.jpeg`;
+const DEFAULT_IMAGE =
+  "https://res.cloudinary.com/dm0l1t1vk/image/upload/q_auto,w_1200/v1752135436/image1_a8nu2z.jpg";
+const DEFAULT_IMAGE_ALT = "KRS Guest House accommodation in Siganduru, Karnataka";
+const DEFAULT_IMAGE_TYPE = "image/jpeg";
 
 // Keep titles under ~60 characters and descriptions under ~155.
 // "keywords" is removed on purpose: Google ignores it.
 export const pageMetadata = {
   "/": {
-    title: "Rooms Near Sigandur Chowdeshwari Temple | KRS Guest House",
+    title: "Rooms Near Sigandur Temple, Sagar | KRS Guest House",
     description:
-      "Clean rooms with hot water and free parking, a short walk from Sigandur Chowdeshwari Temple. Check rates and availability or call +91 94487 34152.",
+      "Stay in Siganduru, Sagar (Sagara) taluk, near Sigandur Chowdeshwari Temple. Family rooms, hot water and free parking. Call +91 94487 34152.",
   },
   "/rooms": {
-    title: "Rooms & Tariff | KRS Guest House, Sigandur",
+    title: "Family Rooms in Sigandur, Sagar | KRS Guest House",
     description:
-      "Room types, tariff and amenities at KRS Guest House, Sigandur. Family rooms, hot water, free parking. Call or enquire for your dates.",
-  },
-  "/location": {
-    title: "Location & Directions | KRS Guest House, Sigandur",
-    description:
-      "How to reach KRS Guest House from Sigandur Chowdeshwari Temple, with map, directions and nearby landmarks in Sigandur, Karnataka.",
-  },
-  "/gallery": {
-    title: "Photos | KRS Guest House, Sigandur",
-    description:
-      "See photos of rooms, parking and surroundings at KRS Guest House near Sigandur Chowdeshwari Temple before you book your stay.",
+      "Choose 2-, 4- or 6-guest rooms in Siganduru, Sagar taluk, near Sigandur Chowdeshwari Temple. Ask us for current seasonal rates.",
   },
   "/how-to-reach-sigandur": {
-    title: "How to Reach Sigandur | Routes & Directions",
+    title: "How to Reach Sigandur from Sagar | KRS Guest House",
     description:
       "Plan a route to Sigandur from Bengaluru, Shivamogga or Sagar. Open live directions and check current road conditions before travelling.",
   },
@@ -60,22 +53,26 @@ export const pageMetadata = {
       "Plan a route from Shri Vadanbailu Padmavathi Jain Temple to KRS Guest House in Sigandur using its exact map pin.",
   },
   "/attraction": {
-    title: "Places to Visit Near Sigandur, Karnataka",
+    title: "Places to Visit Near Sigandur, Sagar | KRS Guest House",
     description:
-      "Sigandur Chowdeshwari Temple, the Sharavathi backwaters, viewpoints and other places to visit near Sigandur, from KRS Guest House.",
+      "Explore temples, the Sharavathi River, Jog Falls and local places from Siganduru in Sagar taluk, Shivamogga. KRS Guest House is near Sigandur Temple.",
+    language: "kn-IN",
+    image: `${SITE}/balepadmavathi.png`,
+    imageAlt: "Sri Bale Padmavathi Temple idol at Vadanbailu, Karnataka",
+    imageType: "image/png",
   },
   "/contact": {
-    title: "Contact KRS Guest House | Sigandur",
+    title: "Contact KRS Guest House in Sigandur, Sagar",
     description:
       "Call +91 94487 34152 or message KRS Guest House to check room availability near Sigandur Chowdeshwari Temple, Karnataka.",
   },
   "/enquiry": {
-    title: "Room Enquiry | KRS Guest House, Sigandur",
+    title: "Room Enquiry | KRS Guest House, Sigandur, Sagar",
     description:
       "Send a room enquiry to KRS Guest House for your visit to Sigandur Chowdeshwari Temple. We reply with availability and current rates.",
   },
   "/policies": {
-    title: "Guest Policies | KRS Guest House, Sigandur",
+    title: "Guest Policies | KRS Guest House, Sigandur, Sagar",
     description:
       "Check-in and check-out times, ID requirements, cancellation and house rules at KRS Guest House, Sigandur, Karnataka.",
   },
@@ -87,11 +84,18 @@ export function getRouteMetadata(pathname) {
       ? "/"
       : pathname.replace(/\/+$/, "").toLowerCase();
 
-  const page = pageMetadata[clean] || pageMetadata["/"];
+  const knownPage = pageMetadata[clean];
+  const page = knownPage || {
+    title: "Page Not Found | KRS Guest House",
+    description: "This page could not be found. Visit KRS Guest House for rooms and directions in Siganduru, Sagar.",
+    robots: "noindex, follow",
+  };
 
   return {
     ...page,
     image: page.image || DEFAULT_IMAGE,
-    canonical: `${SITE}${clean === "/" || !pageMetadata[clean] ? "/" : clean}`,
+    imageAlt: page.imageAlt || DEFAULT_IMAGE_ALT,
+    imageType: page.imageType || DEFAULT_IMAGE_TYPE,
+    canonical: knownPage ? `${SITE}${clean === "/" ? "/" : clean}` : undefined,
   };
 }

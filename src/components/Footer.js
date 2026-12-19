@@ -8,13 +8,11 @@ import {
   FaStar,
   FaWhatsapp,
 } from "react-icons/fa";
+import { googleMapsDirectionsUrl } from "../business";
 import "./Footer.css";
 
 const PHONE = "+919448734152";
 const EMAIL = "krsguesthouse26@gmail.com";
-const MAP_URL =
-  "https://www.google.com/maps/search/?api=1&query=K.R.S+Guest+House";
-
 const navigationLinks = [
   { label: "Home", href: "/" },
   { label: "Attractions", href: "/attraction" },
@@ -110,7 +108,7 @@ const Footer = React.memo(function Footer() {
             <FooterHeading title="Find us" />
             <a
               className="footer-location"
-              href={MAP_URL}
+              href={googleMapsDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View KRS Guest House on Google Maps"
@@ -141,7 +139,7 @@ const Footer = React.memo(function Footer() {
             <span>Email</span>
           </a>
           <a
-            href={MAP_URL}
+            href={googleMapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open KRS Guest House on Google Maps"

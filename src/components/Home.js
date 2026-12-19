@@ -1,19 +1,18 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { googleMapsDirectionsUrl } from "../business";
 import { trackEvent } from "../analytics";
 import "./Home.css";
 import "../HomePolish.css";
 
 // Static data lives outside the component so it isn't rebuilt on every render.
 const IMAGES = [
-  "/krs.png",
   "https://res.cloudinary.com/dm0l1t1vk/image/upload/f_auto,q_auto,w_1600/v1752135436/image1_a8nu2z.jpg",
   "https://res.cloudinary.com/dm0l1t1vk/image/upload/f_auto,q_auto,w_1600/v1752135435/image7_1_q4pgpx.jpg",
+  "https://res.cloudinary.com/dm0l1t1vk/image/upload/f_auto,q_auto,w_1600/v1752042709/image5_j4v2ry.jpg",
 ];
 
 const PHONE = "+919448734152";
-const DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=K.R.S+Guest+House+Sigandur";
 
 const SEASON_START = new Date("2026-12-11T00:00:00+05:30");
 const SEASON_END = new Date("2027-01-05T23:59:59+05:30");
@@ -41,6 +40,7 @@ const FAQS = [
   { q: "Do the rooms have bathrooms and hot water?", a: "Yes. Bathrooms have hot water and western-style toilets." },
   { q: "Is parking available?", a: "Yes, free parking is available for guests." },
   { q: "Is there security?", a: "CCTV cameras cover the common areas of the guest house." },
+  { q: "Where is KRS Guest House: Sagar or Sigandur?", a: "KRS Guest House is in Siganduru village, It is about 350 metres from Sigandur Chowdeshwari Temple." },
   { q: "What is the room price at KRS Guest House?", a: "Rates vary by room, season and availability. Call +91 94487 34152 or send an enquiry for the current tariff for your dates." },
   { q: "Are there lodges near Sigandur Chowdeshwari Temple?", a: "KRS Guest House offers rooms about 350 metres from Sigandur Chowdeshwari Temple. Call +91 94487 34152 or send an online enquiry to check availability and current rates." },
   { q: "How do I book a room at KRS Guest House?", a: "Send an online room enquiry or call +91 94487 34152 to check availability and confirm your booking directly." },
@@ -102,8 +102,8 @@ const Home = () => {
           <img
             key={IMAGES[selected]}
             src={IMAGES[selected]}
-            alt="K.R.S Guest House"
-            className={`home-page-hero-image ${selected === 1 ? "home-page-hero-image--portrait" : ""}`}
+            alt="KRS Guest House in Siganduru, Sagar"
+            className={`home-page-hero-image ${selected === 0 ? "home-page-hero-image--portrait" : ""}`}
             width="1600"
             height="900"
             loading={selected === 0 ? "eager" : "lazy"}
@@ -185,7 +185,7 @@ const Home = () => {
           <li><strong>350 m to the temple</strong><span>Easy to walk</span></li>
         </ul>
         <a
-          href={DIRECTIONS_URL}
+          href={googleMapsDirectionsUrl}
           className="home-page-review-link home-page-directions-link"
           target="_blank"
           rel="noopener noreferrer"
@@ -220,7 +220,12 @@ const Home = () => {
       <section className="home-page-section home-page-location">
         <div className="home-page-heading">
           <h2>Find us in Sigandur</h2>
-          <p>Use the map to plan your route before you travel.</p>
+          <p>
+            KRS Guest House is in Siganduru village, Sagar (also searched as
+            Sagara) taluk, Shivamogga district, Karnataka—not in Sagar town.
+            We are about 350 metres from Sigandur Chowdeshwari Temple. Use the
+            map to plan your route.
+          </p>
         </div>
         <div className="home-page-location-grid">
           <div className="home-page-location-card">
@@ -236,7 +241,7 @@ const Home = () => {
               </div>
             </dl>
             <a
-              href={DIRECTIONS_URL}
+              href={googleMapsDirectionsUrl}
               className="home-page-btn home-page-btn-green"
               target="_blank"
               rel="noopener noreferrer"
@@ -260,7 +265,7 @@ const Home = () => {
                 <small>350 m from the temple</small>
               </span>
               <a
-                href={DIRECTIONS_URL}
+                href={googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("navigation", "click", "get_directions_mobile_map")}
@@ -269,30 +274,6 @@ const Home = () => {
               </a>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* BOOKING CTA */}
-      <section className="home-page-cta" aria-label="Book your stay">
-        <div>
-          <h2>Planning a temple visit?</h2>
-          <p>Ask about rooms and today's tariff. We reply directly.</p>
-        </div>
-        <div className="home-page-cta-actions">
-          <Link
-            to="/enquiry"
-            className="home-page-btn home-page-btn-gold"
-            onClick={() => trackEvent("booking", "click", "footer_check_availability")}
-          >
-            Check availability
-          </Link>
-          <a
-            href={`tel:${PHONE}`}
-            className="home-page-btn home-page-btn-glass"
-            onClick={() => trackEvent("contact", "click", "footer_call")}
-          >
-            Call now
-          </a>
         </div>
       </section>
 

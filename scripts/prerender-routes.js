@@ -4,14 +4,101 @@ const path = require('path');
 const appRoot = path.resolve(__dirname, '..');
 const buildDir = path.join(appRoot, 'build');
 const appHtml = fs.readFileSync(path.join(buildDir, 'index.html'), 'utf8');
+const defaultImage =
+  'https://res.cloudinary.com/dm0l1t1vk/image/upload/q_auto,w_1200/v1752135436/image1_a8nu2z.jpg';
+const defaultImageAlt = 'KRS Guest House accommodation in Siganduru, Karnataka';
 
 const routes = [
-  { path: '/', title: 'KRS Guest House | Rooms Near Sigandur Temple, Karnataka' },
-  { path: '/attraction', title: 'Places to Visit Near Sigandur, Karnataka | KRS Guest House' },
-  { path: '/rooms', title: 'KRS Guest House Location | Rooms Near Sigandur Temple' },
-  { path: '/contact', title: 'Contact KRS Guest House | Book Rooms in Sigandur' },
-  { path: '/policies', title: 'Rooms and Amenities | KRS Guest House, Sigandur Karnataka' },
-  { path: '/enquiry', title: 'Room Enquiry | KRS Guest House Near Sigandur Temple' },
+  {
+    path: '/',
+    title: 'Rooms Near Sigandur Temple, Sagar | KRS Guest House',
+    description: 'Stay in Siganduru, Sagar (Sagara) taluk, near Sigandur Chowdeshwari Temple. Family rooms, hot water and free parking. Call +91 94487 34152.',
+  },
+  {
+    path: '/attraction',
+    title: 'Places to Visit Near Sigandur, Sagar | KRS Guest House',
+    description: 'Explore temples, the Sharavathi River, Jog Falls and local places from Siganduru in Sagar taluk, Shivamogga. KRS Guest House is near Sigandur Temple.',
+    language: 'kn-IN',
+    image: 'https://krsguesthouse.com/balepadmavathi.png',
+    imageAlt: 'Sri Bale Padmavathi Temple idol at Vadanbailu, Karnataka',
+    imageType: 'image/png',
+    staticContent: `
+      <main>
+        <h1>ಸಾಗರದ ಸಿಗಂದೂರು ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಪ್ರವಾಸಿ ತಾಣಗಳು</h1>
+        <p>ಕೆಆರ್‌ಎಸ್ ಗೆಸ್ಟ್ ಹೌಸ್ (KRS Guest House) ಶಿವಮೊಗ್ಗ ಜಿಲ್ಲೆಯ ಸಾಗರ ತಾಲ್ಲೂಕಿನ ಸಿಗಂದೂರು (Siganduru) ಗ್ರಾಮದಲ್ಲಿದೆ. ಸಿಗಂದೂರು ಚೌಡೇಶ್ವರಿ ದೇವಸ್ಥಾನದಿಂದ ಸುಮಾರು 350 ಮೀಟರ್ ದೂರದಲ್ಲಿದೆ.</p>
+        <h2>ಪ್ರವಾಸಿ ತಾಣಗಳು</h2>
+        <ul>
+          <li>ಶ್ರೀ ಸಿಗಂದೂರು ಚೌಡೇಶ್ವರಿ ದೇವಸ್ಥಾನ — ಅತಿಥಿಗೃಹದಿಂದ ಸುಮಾರು 350 ಮೀಟರ್</li>
+          <li>ಶರಾವತಿ ನದಿ ಮತ್ತು ಸಿಗಂದೂರು ಸೇತುವೆ</li>
+          <li>ಜೋಗ ಜಲಪಾತ</li>
+          <li>ಶ್ರೀ ಬಳೆ ಪದ್ಮಾವತಿ ದೇವಸ್ಥಾನ, ವಡನಬೈಲು — ಅತಿಥಿಗೃಹದಿಂದ ಸುಮಾರು 79 ಕಿ.ಮೀ.</li>
+          <li>ಕೊಡಚಾದ್ರಿ, ಕೊಲ್ಲೂರು ಮೂಕಾಂಬಿಕಾ ದೇವಸ್ಥಾನ, ಕೆಳದಿ ಮತ್ತು ಇಕ್ಕೇರಿ</li>
+        </ul>
+        <p>ಪ್ರಯಾಣದ ದೂರ ಮತ್ತು ಸಮಯವು ಮಾರ್ಗ ಹಾಗೂ ರಸ್ತೆ ಪರಿಸ್ಥಿತಿಯಂತೆ ಬದಲಾಗಬಹುದು. ಹೊರಡುವ ಮೊದಲು ಲೈವ್ ದಿಕ್ಕುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.</p>
+        <p><a href="/rooms">ಸಿಗಂದೂರಿನ ಕೊಠಡಿಗಳನ್ನು ನೋಡಿ</a> ಅಥವಾ <a href="/enquiry">ಲಭ್ಯತೆ ವಿಚಾರಿಸಿ</a>.</p>
+      </main>`,
+  },
+  {
+    path: '/rooms',
+    title: 'Family Rooms in Sigandur, Sagar | KRS Guest House',
+    description: 'Choose 2-, 4- or 6-guest rooms in Siganduru, Sagar taluk, near Sigandur Chowdeshwari Temple. Ask us for current seasonal rates.',
+    staticContent: `
+      <main>
+        <h1>Family rooms in Siganduru, Sagar</h1>
+        <p>KRS Guest House is in Siganduru village, Sagar taluk, Shivamogga district, Karnataka, about 350 metres from Sigandur Chowdeshwari Temple.</p>
+        <h2>Room options</h2>
+        <ul>
+          <li>2-occupancy room</li>
+          <li>4-occupancy family room</li>
+          <li>6-occupancy room</li>
+        </ul>
+        <p>Rooms have attached bathrooms and hot water. Free parking is available. Rates vary by room, dates and season; <a href="/enquiry">ask for availability and the current tariff</a>.</p>
+        <p><a href="tel:+919448734152">Call +91 94487 34152</a> for booking assistance.</p>
+      </main>`,
+  },
+  {
+    path: '/contact',
+    title: 'Contact KRS Guest House in Sigandur, Sagar',
+    description: 'Contact KRS Guest House in Siganduru, Sagar taluk, near Sigandur Chowdeshwari Temple. Call +91 94487 34152 for room availability.',
+    staticContent: `
+      <main>
+        <h1>Contact KRS Guest House, Siganduru</h1>
+        <p>For room availability and current rates, contact KRS Guest House in Siganduru village, Sagar taluk, Shivamogga district, Karnataka.</p>
+        <p>Phone: <a href="tel:+919448734152">+91 94487 34152</a></p>
+        <p>Email: <a href="mailto:krsguesthouse26@gmail.com">krsguesthouse26@gmail.com</a></p>
+        <p>The guest house is about 350 metres from Sigandur Chowdeshwari Temple. <a href="/rooms">See room options, photos and location</a>.</p>
+      </main>`,
+  },
+  {
+    path: '/policies',
+    title: 'Guest Policies | KRS Guest House, Sigandur, Sagar',
+    description: 'Read check-in, check-out, payment, cancellation, and guest rules for KRS Guest House in Siganduru, Sagar taluk.',
+    staticContent: `
+      <main>
+        <h1>Guest policies at KRS Guest House, Siganduru</h1>
+        <p>KRS Guest House is in Siganduru village, Sagar taluk, Shivamogga district. Check-in is after 4:00 PM and check-out is before 10:00 AM.</p>
+        <ul>
+          <li>Carry valid government-issued identification for check-in.</li>
+          <li>UPI and cash are accepted; cards are not accepted.</li>
+          <li>A refundable key deposit of ₹500 per room is collected at check-in.</li>
+          <li>Cancellation is allowed up to 48 hours before check-in, subject to nominal charges.</li>
+          <li>Pets, cooking in rooms, smoking, and alcohol are not permitted on the premises.</li>
+        </ul>
+        <p>For questions about your stay, <a href="/contact">contact KRS Guest House</a>.</p>
+      </main>`,
+  },
+  {
+    path: '/enquiry',
+    title: 'Room Enquiry | KRS Guest House, Sigandur, Sagar',
+    description: 'Enquire about room availability and current rates at KRS Guest House in Siganduru, Sagar taluk, near Sigandur Temple.',
+    staticContent: `
+      <main>
+        <h1>Room enquiry for KRS Guest House, Siganduru</h1>
+        <p>Ask about room availability and current rates for your travel dates. KRS Guest House is in Siganduru village, Sagar taluk, Shivamogga district, about 350 metres from Sigandur Chowdeshwari Temple.</p>
+        <p>Rooms accommodate 2, 4, or 6 guests. Rates depend on room type, dates and season.</p>
+        <p>Call <a href="tel:+919448734152">+91 94487 34152</a> if you need help with your enquiry.</p>
+      </main>`,
+  },
   {
     path: '/trip-planner',
     title: 'Sigandur Trip Planner | KRS Guest House',
@@ -34,7 +121,7 @@ const routes = [
   },
   {
     path: '/how-to-reach-sigandur',
-    title: 'How to Reach Sigandur | Routes & Directions',
+    title: 'How to Reach Sigandur from Sagar | KRS Guest House',
     description: 'Plan a route to Sigandur from Bengaluru, Shivamogga or Sagar. Open live directions and check current road conditions before travelling.',
     staticContent: `
       <main>
@@ -109,6 +196,10 @@ const routes = [
 
 function createPrerenderedPage(route) {
   let pageHtml = appHtml
+    .replace(
+      /<html lang="[^"]*">/i,
+      `<html lang="${route.language || 'en-IN'}">`
+    )
     .replace(/<title>.*?<\/title>/i, `<title>${route.title}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"\s*\/?>/i,
@@ -131,13 +222,65 @@ function createPrerenderedPage(route) {
       `<meta name="twitter:description" content="${route.description || 'KRS Guest House in Sigandur, Karnataka offers clean rooms, hot water and free parking near Sigandur Chowdeshwari Temple.'}" />`
     )
     .replace(
+      /<meta property="og:image" content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image" content="${route.image || defaultImage}" />`
+    )
+    .replace(
+      /<meta property="og:image:alt" content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image:alt" content="${route.imageAlt || defaultImageAlt}" />`
+    )
+    .replace(
+      /<meta property="og:image:type" content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image:type" content="${route.imageType || 'image/jpeg'}" />`
+    )
+    .replace(
+      /<meta name="twitter:image" content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:image" content="${route.image || defaultImage}" />`
+    )
+    .replace(
+      /<meta name="twitter:image:alt" content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:image:alt" content="${route.imageAlt || defaultImageAlt}" />`
+    )
+    .replace(
       /<meta property="og:url" content="[^"]*"\s*\/?>/i,
       `<meta property="og:url" content="https://krsguesthouse.com${route.path}" />`
+    )
+    .replace(
+      /<meta name="twitter:url" content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:url" content="https://krsguesthouse.com${route.path}" />`
     )
     .replace(
       /<link rel="canonical" href="[^"]*"\s*\/?>/i,
       `<link rel="canonical" href="https://krsguesthouse.com${route.path}" />`
     );
+
+  const schemaMatch = pageHtml.match(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i
+  );
+  if (!schemaMatch) {
+    throw new Error(`Missing structured data in source HTML for ${route.path}`);
+  }
+
+  const schema = JSON.parse(schemaMatch[2]);
+  const webPage = schema["@graph"].find((item) => item["@type"] === "WebPage");
+  if (!webPage) {
+    throw new Error(`Missing WebPage structured data for ${route.path}`);
+  }
+
+  const pageUrl = `https://krsguesthouse.com${route.path}`;
+  webPage["@id"] = `${pageUrl}#webpage`;
+  webPage.url = pageUrl;
+  webPage.name = route.title;
+  webPage.inLanguage = route.language || "en-IN";
+  webPage.primaryImageOfPage = {
+    "@type": "ImageObject",
+    url: route.image || defaultImage,
+    caption: route.imageAlt || defaultImageAlt,
+  };
+  pageHtml = pageHtml.replace(
+    schemaMatch[0],
+    `${schemaMatch[1]}${JSON.stringify(schema, null, 2)}${schemaMatch[3]}`
+  );
 
   if (route.staticContent) {
     pageHtml = pageHtml.replace(
@@ -158,7 +301,11 @@ for (const route of routes) {
 }
 
 const rootIndexPath = path.join(buildDir, 'index.html');
-const rootHtml = createPrerenderedPage({ path: '/', title: routes[0].title });
+const rootHtml = createPrerenderedPage({
+  path: '/',
+  title: routes[0].title,
+  description: routes[0].description,
+});
 fs.writeFileSync(rootIndexPath, rootHtml, 'utf8');
 
 console.log('Prerendered route pages:', routes.map((route) => route.path).join(', '));
