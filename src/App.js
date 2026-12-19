@@ -160,19 +160,19 @@ function App() {
             <Route path="/policies" element={<Details />} />
             <Route path="/enquiry" element={<Enquiry />} />
             <Route path="/trip-planner" element={<TripPlanner />} />
-            <Route path="/how-to-reach-sigandur" element={<RouteGuidePage />} />
+            <Route path="/how-to-reach-siganduru" element={<RouteGuidePage />} />
             <Route path="/stay-near-jog-falls" element={<RouteGuidePage />} />
             <Route
-              path="/kollur-mookambika-to-sigandur"
+              path="/kollur-mookambika-to-siganduru"
               element={<RouteGuidePage />}
             />
             <Route path="/kodachadri-trek-stay" element={<RouteGuidePage />} />
             <Route
-              path="/murudeshwara-to-sigandur"
+              path="/murudeshwara-to-siganduru"
               element={<RouteGuidePage />}
             />
             <Route
-              path="/vadanbailu-padmavathi-jain-temple-to-sigandur"
+              path="/vadanbailu-padmavathi-jain-temple-to-siganduru"
               element={<RouteGuidePage />}
             />
             <Route path="*" element={<NotFound />} />

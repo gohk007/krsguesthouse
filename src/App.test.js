@@ -7,7 +7,7 @@ test('renders the guest house home page', () => {
   render(<App />);
   expect(
     screen.getByRole('heading', {
-      name: /comfortable stay near sigandur chowdeshwari temple/i,
+      name: /comfortable stay near siganduru chowdeshwari temple/i,
     })
   ).toBeInTheDocument();
 });
@@ -52,7 +52,7 @@ test('includes route metadata for the main routed pages', () => {
   expect(pageMetadata['/trip-planner']).toMatchObject({
     title: expect.stringContaining('Trip Planner'),
   });
-  expect(pageMetadata['/kollur-mookambika-to-sigandur']).toMatchObject({
+  expect(pageMetadata['/kollur-mookambika-to-siganduru']).toMatchObject({
     title: expect.stringContaining('Kollur Mookambika'),
   });
 });

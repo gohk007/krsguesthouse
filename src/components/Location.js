@@ -97,13 +97,13 @@ const Location = () => {
           <span className="location-eyebrow">STAY WITH US</span>
 
           <h1>
-            Rooms in Siganduru,
-            <span> Sigandur</span>
+            Rooms in Siganduru
+            <span></span>
           </h1>
 
           <p>
             Find a room for your group at K.R.S Guest House in Siganduru,
-             near Sigandur Chowdeshwari Temple.
+             near Siganduru Chowdeshwari Temple.
           </p>
         </header>
 
