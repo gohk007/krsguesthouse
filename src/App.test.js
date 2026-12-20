@@ -10,6 +10,14 @@ test('renders the guest house home page', () => {
       name: /comfortable stay near siganduru chowdeshwari temple/i,
     })
   ).toBeInTheDocument();
+  expect(
+    screen.getByRole('img', { name: /krs guest house in siganduru, sagar/i })
+  ).toHaveAttribute('fetchpriority', 'high');
+  expect(
+    document.querySelector(
+      'script[src="https://cdn.matomo.cloud/krsguesthouse.matomo.cloud/container_P9mRBXJT.js"]'
+    )
+  ).not.toBeInTheDocument();
 });
 
 test('marks unknown routes noindex and does not canonicalize them to the homepage', () => {

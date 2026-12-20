@@ -120,28 +120,14 @@ function PageMetadata() {
 }
 
 function App() {
-  React.useEffect(() => {
-    var _mtm = (window._mtm = window._mtm || []);
-
-    _mtm.push({
-      "mtm.startTime": new Date().getTime(),
-      event: "mtm.Start",
-    });
-
-    var d = document;
-    var g = d.createElement("script");
-    var s = d.getElementsByTagName("script")[0];
-
-    g.async = true;
-    g.src =
-      "https://cdn.matomo.cloud/krsguesthouse.matomo.cloud/container_P9mRBXJT.js";
-
-    s.parentNode.insertBefore(g, s);
-  }, []);
-
   return (
     <div className="App">
-      <Router>
+      <Router
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
         <PageMetadata />
         {/* Scroll to top whenever the route changes */}
         <ScrollToTop />
