@@ -21,20 +21,20 @@ test("builds a directions link from the selected origin and destination", () => 
     "origin=Bengaluru, Karnataka, India"
   );
   expect(decodeURIComponent(directionsLink.href)).toContain(
-    "destination=KRS Guest House, Sigandur, Karnataka, India"
+    "destination=KRS Guest House, Siganduru, Karnataka, India"
   );
 });
 
 test("renders the requested route guide with current-directions guidance", () => {
   render(
-    <MemoryRouter initialEntries={["/kollur-mookambika-to-sigandur"]}>
+    <MemoryRouter initialEntries={["/kollur-mookambika-to-siganduru"]}>
       <RouteGuidePage />
     </MemoryRouter>
   );
 
   expect(
     screen.getByRole("heading", {
-      name: /travel from kollur mookambika temple to sigandur/i,
+      name: /travel from kollur mookambika temple to siganduru/i,
     })
   ).toBeInTheDocument();
   const directionsLink = screen.getByRole("link", {
