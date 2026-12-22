@@ -728,6 +728,22 @@
   word-break: break-all;
 }
 
+.cal-day.is-full {
+  color: #c0392b;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.cal-full-msg {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #a5281b;
+  text-align: center;
+  font-weight: 600;
+}
+
 .confirm-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -809,3 +825,5 @@
   .overlay, .form-card { background: #fff; border: 1px solid #ccc; box-shadow: none; }
   .hero-glow { display: none; }
 }
+
+
