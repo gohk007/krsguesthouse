@@ -2,23 +2,24 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
 import "./Enquiry.css";
+import RangeCalendar, {
+  localToday, prettyDate, nightsBetween, addDays, hasFullNight, MAX_DAYS_AHEAD,
+} from "./Calendar";
 
 const GUESTHOUSE_EMAIL = "krsguesthouse26@gmail.com";
 const GUESTHOUSE_PHONE = "+919448734152";
 const GUESTHOUSE_PHONE_DISPLAY = "+91 94487 34152";
 
-/* =========================================================
-   FORM SUBMISSION (Formspree only)
-   ========================================================= */
-const FORMSPREE_URL = "https://formspree.io/f/xldjvgdp";
+/* ---------- FORM SUBMISSION (Formspark) ---------- */
+const FORMSPARK_URL = "https://submit-form.com/eyzW8m4b4";
 
-const sendToFormspree = async (payload) => {
-  const res = await fetch(FORMSPREE_URL, {
+const sendToFormspark = async (payload) => {
+  const res = await fetch(FORMSPARK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error(`Formspree submission failed (${res.status})`);
+  if (!res.ok) throw new Error(`Formspark submission failed (${res.status})`);
 };
 
 const initialFormData = {
@@ -32,6 +33,7 @@ const initialFormData = {
   members: "2",
 };
 
+/* ---------- ROOMS ---------- */
 const SIZES = {
   2: "2-Occupancy Room",
   4: "4-Occupancy Family Room",
@@ -46,14 +48,11 @@ const keyParts = (key) => {
 };
 const roomLabel = (key) =>
   keyParts(key).map(([count, size]) => `${count} × ${SIZES[size]}`).join(" + ");
-
-/* Card title: just the room count, e.g. "1 Room" / "2 Rooms" */
 const roomCount = (key) => keyParts(key).reduce((t, [c]) => t + c, 0);
 const roomTitle = (key) => {
   const n = roomCount(key);
   return `${n} ${n === 1 ? "Room" : "Rooms"}`;
 };
-/* Small text under the title, e.g. "1 room can accommodate 6 people" */
 const roomNote = (key) =>
   keyParts(key)
     .map(([count, size]) =>
@@ -63,7 +62,6 @@ const roomNote = (key) =>
     )
     .join(" + ");
 
-/* Simple room layouts. Change beds/labels here to match the real rooms. */
 const PLAN = {
   2: { beds: 1, w: 44, label: "1 King bed", bedName: "King" },
   4: { beds: 2, w: 40, label: "2 Double beds", bedName: "Double" },
@@ -76,16 +74,12 @@ const RoomPlan = ({ size }) => {
   return (
     <figure className="room-plan">
       <svg viewBox="0 0 140 80" role="img" aria-label={`${SIZES[size]} layout: ${label} and attached bathroom`}>
-        {/* room walls */}
         <rect x="2" y="2" width="136" height="76" rx="3" className="plan-wall" />
-        {/* door gap */}
         <rect x="52" y="76" width="20" height="4" className="plan-door" />
-        {/* bathroom */}
         <rect x="106" y="2" width="32" height="32" className="plan-bath" />
         <circle cx="122" cy="12" r="4" className="plan-fixture" />
         <rect x="116" y="22" width="12" height="6" rx="2" className="plan-fixture" />
         <text x="122" y="42" textAnchor="middle" className="plan-text">Bath</text>
-        {/* beds */}
         {Array.from({ length: beds }).map((_, i) => {
           const x = 8 + i * (w + 6);
           return (
@@ -103,8 +97,7 @@ const RoomPlan = ({ size }) => {
   );
 };
 
-/* Suggest room combinations for a party size: fewest rooms, least empty beds,
-   and no room that isn't needed. */
+/* Fewest rooms, least empty beds, and no room that isn't needed */
 const buildOptions = (n) => {
   const all = [];
   for (let a = 0; a <= 4; a++)
@@ -114,7 +107,7 @@ const buildOptions = (n) => {
         const cap = 2 * a + 4 * b + 6 * c;
         if (rooms < 1 || rooms > 4 || cap < n) continue;
         const smallest = a ? 2 : b ? 4 : 6;
-        if (cap - smallest >= n) continue; // a room would be unnecessary
+        if (cap - smallest >= n) continue;
         all.push({ key: `${a}-${b}-${c}`, rooms, cap, waste: cap - n });
       }
   const tight = all.filter((o) => o.waste <= 2);
@@ -127,58 +120,14 @@ const buildOptions = (n) => {
     }));
 };
 
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-
-const pad = (n) => String(n).padStart(2, "0");
-const toKey = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
-const localToday = () => {
-  const t = new Date();
-  return toKey(t.getFullYear(), t.getMonth(), t.getDate());
-};
-const parseKey = (k) => {
-  const [y, m, d] = k.split("-").map(Number);
-  return new Date(y, m - 1, d);
-};
-const prettyDate = (k) =>
-  k
-    ? parseKey(k).toLocaleDateString("en-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-      })
-    : "Select date";
-const nightsBetween = (a, b) =>
-  Math.round((parseKey(b) - parseKey(a)) / 86400000);
-
-/* Guests can only enquire for dates from today up to 30 days ahead */
-const MAX_DAYS_AHEAD = 30;
-const addDays = (k, n) => {
-  const d = parseKey(k);
-  d.setDate(d.getDate() + n);
-  return toKey(d.getFullYear(), d.getMonth(), d.getDate());
-};
-
-/* =========================================================
-   EMAIL HELPERS
-   ========================================================= */
-
+/* ---------- EMAIL HELPERS ---------- */
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const COMMON_DOMAINS = [
-  "gmail.com",
-  "yahoo.com",
-  "yahoo.in",
-  "outlook.com",
-  "hotmail.com",
-  "icloud.com",
-  "rediffmail.com",
+  "gmail.com", "yahoo.com", "yahoo.in", "outlook.com",
+  "hotmail.com", "icloud.com", "rediffmail.com",
 ];
 
-/* Edit distance between two strings (used to spot typos like "gmial.com") */
 const distance = (a, b) => {
   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
   for (let j = 1; j <= b.length; j++) dp[0][j] = j;
@@ -192,7 +141,6 @@ const distance = (a, b) => {
   return dp[a.length][b.length];
 };
 
-/* Returns a corrected address (e.g. "ravi@gmail.com") or "" if nothing to fix */
 const suggestDomain = (email) => {
   const [user, domain] = email.trim().split("@");
   if (!user || !domain) return "";
@@ -202,142 +150,7 @@ const suggestDomain = (email) => {
   return match ? `${user}@${match}` : "";
 };
 
-/* Matches the CSS breakpoint where the calendar switches to one month */
-const useIsMobile = (query = "(max-width: 600px)") => {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(query).matches
-  );
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const onChange = (e) => setIsMobile(e.matches);
-    setIsMobile(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [query]);
-  return isMobile;
-};
-
-/* =========================================================
-   CALENDAR (check-in / check-out range)
-   Desktop: two months side by side. Mobile: one month.
-   ========================================================= */
-
-const Month = ({ year, month, today, maxDate, checkin, checkout, hover, onPick, onHover }) => {
-  const first = new Date(year, month, 1).getDay();
-  const days = new Date(year, month + 1, 0).getDate();
-  const cells = [];
-  for (let i = 0; i < first; i++) cells.push(null);
-  for (let d = 1; d <= days; d++) cells.push(d);
-
-  const end = checkout || (checkin && hover > checkin ? hover : "");
-
-  return (
-    <div className="cal-month">
-      <div className="cal-month-title">
-        {MONTHS[month]} {year}
-      </div>
-      <div className="cal-grid" role="grid">
-        {WEEKDAYS.map((w) => (
-          <span key={w} className="cal-dow">{w}</span>
-        ))}
-        {cells.map((d, i) => {
-          if (!d) return <span key={`e${i}`} />;
-          const key = toKey(year, month, d);
-          const past = key < today || key > maxDate;
-          const isStart = key === checkin;
-          const isEnd = key === checkout;
-          const inRange = checkin && end && key > checkin && key < end;
-          const cls = [
-            "cal-day",
-            past && "is-past",
-            key === today && "is-today",
-            isStart && "is-start",
-            isEnd && "is-end",
-            inRange && "is-range",
-            isStart && end && "has-range",
-          ]
-            .filter(Boolean)
-            .join(" ");
-          return (
-            <button
-              type="button"
-              key={key}
-              className={cls}
-              disabled={past}
-              onClick={() => onPick(key)}
-              onMouseEnter={() => onHover(key)}
-              aria-label={prettyDate(key)}
-              aria-pressed={isStart || isEnd}
-            >
-              {d}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-const RangeCalendar = ({ today, maxDate, checkin, checkout, onChange }) => {
-  const t = parseKey(today);
-  const isMobile = useIsMobile();
-  const [view, setView] = useState({ y: t.getFullYear(), m: t.getMonth() });
-  const [hover, setHover] = useState("");
-
-  const shift = (delta) =>
-    setView((v) => {
-      const d = new Date(v.y, v.m + delta, 1);
-      return { y: d.getFullYear(), m: d.getMonth() };
-    });
-
-  // Second month shown beside the first (desktop only)
-  const nextMonth = new Date(view.y, view.m + 1, 1);
-
-  const atMin = view.y === t.getFullYear() && view.m === t.getMonth();
-  const mx = parseKey(maxDate);
-  const maxIndex = mx.getFullYear() * 12 + mx.getMonth();
-  const lastVisible = isMobile
-    ? view.y * 12 + view.m
-    : nextMonth.getFullYear() * 12 + nextMonth.getMonth();
-  const atMax = lastVisible >= maxIndex;
-
-  const pick = (key) => {
-    if (!checkin || (checkin && checkout) || key <= checkin) {
-      onChange(key, "");
-    } else {
-      onChange(checkin, key);
-    }
-  };
-
-  return (
-    <div className="calendar" onMouseLeave={() => setHover("")}>
-      <div className="cal-nav">
-        <button type="button" onClick={() => shift(-1)} disabled={atMin} aria-label="Previous month">‹</button>
-        <button type="button" onClick={() => shift(1)} disabled={atMax} aria-label="Next month">›</button>
-      </div>
-      <div className="cal-months">
-        <Month
-          year={view.y} month={view.m} today={today} maxDate={maxDate}
-          checkin={checkin} checkout={checkout} hover={hover}
-          onPick={pick} onHover={setHover}
-        />
-        {!isMobile && (
-          <Month
-            year={nextMonth.getFullYear()} month={nextMonth.getMonth()}
-            today={today} maxDate={maxDate}
-            checkin={checkin} checkout={checkout} hover={hover}
-            onPick={pick} onHover={setHover}
-          />
-        )}
-      </div>
-    </div>
-  );
-};
-
-/* =========================================================
-   ENQUIRY
-   ========================================================= */
-
+/* ---------- ENQUIRY ---------- */
 const Enquiry = () => {
   const [searchParams] = useSearchParams();
   const requestedRoom = searchParams.get("room") || "";
@@ -354,9 +167,9 @@ const Enquiry = () => {
   const [showMessage, setShowMessage] = useState(false);
   const [calOpen, setCalOpen] = useState(false);
   const [popupOpen, setPopupOpen] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false); // "Is this email correct?" sheet
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [sentEmail, setSentEmail] = useState("");
-  const [emailChecked, setEmailChecked] = useState(false); // email field has been left once
+  const [emailChecked, setEmailChecked] = useState(false);
   const triggerRef = useRef(null);
   const doneRef = useRef(null);
   const confirmRef = useRef(null);
@@ -371,15 +184,13 @@ const Enquiry = () => {
       ? nightsBetween(formData.checkin, formData.checkout)
       : 0;
 
-  // Gentle "Did you mean ...?" hint, shown only for a valid-looking address
   const emailSuggestion = useMemo(() => {
     if (!emailChecked) return "";
     const value = formData.email.trim();
     return EMAIL_REGEX.test(value) ? suggestDomain(value) : "";
   }, [emailChecked, formData.email]);
 
-  /* When arriving from the Rooms page (?room=...), select that exact room
-     and set the guest count to its size. Runs whenever the param changes. */
+  /* Arriving from the Rooms page (?room=...) */
   useEffect(() => {
     const key = SINGLE_KEY[requestedRoom];
     if (!key) return;
@@ -388,7 +199,6 @@ const Enquiry = () => {
     setErrors((prev) => ({ ...prev, room: "", members: "" }));
   }, [requestedRoom]);
 
-  /* Calendar sheet: Esc to close, lock page scroll, return focus */
   useEffect(() => {
     if (!calOpen) return undefined;
     const trigger = triggerRef.current;
@@ -403,7 +213,6 @@ const Enquiry = () => {
     };
   }, [calOpen]);
 
-  /* Confirm-email sheet: Esc to close, lock page scroll, focus the send button */
   useEffect(() => {
     if (!confirmOpen) return undefined;
     const onKey = (e) => e.key === "Escape" && !isSubmitting && setConfirmOpen(false);
@@ -417,7 +226,6 @@ const Enquiry = () => {
     };
   }, [confirmOpen, isSubmitting]);
 
-  /* Success popup: Esc to close, lock page scroll, focus the button */
   useEffect(() => {
     if (!popupOpen) return undefined;
     const onKey = (e) => e.key === "Escape" && setPopupOpen(false);
@@ -439,7 +247,6 @@ const Enquiry = () => {
     });
   };
 
-  // Keep only digits, drop a pasted +91 / 91 / 0 prefix, and allow max 10 digits
   const cleanPhone = (raw) => {
     let digits = raw.replace(/\D/g, "");
     if (raw.trim().startsWith("+91") || (digits.length === 12 && digits.startsWith("91"))) {
@@ -451,7 +258,6 @@ const Enquiry = () => {
   };
 
   /* ---------- VALIDATION ---------- */
-
   const fieldError = (name, raw) => {
     const value = raw.trim();
     if (name === "name") {
@@ -479,28 +285,19 @@ const Enquiry = () => {
   const handleChange = (e) => {
     const { name } = e.target;
     const value = name === "phone" ? cleanPhone(e.target.value) : e.target.value;
-    const next = { ...formData, [name]: value };
-    setFormData(next);
-
-    // Once a field has been checked, keep checking it while the guest edits
+    setFormData({ ...formData, [name]: value });
     if (touched.current[name] || errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: fieldError(name, value) }));
     } else {
       clearError(name);
     }
-
-    if (name === "email") setEmailChecked(false); // hide old suggestion while typing
+    if (name === "email") setEmailChecked(false);
   };
 
   const setGuests = (delta) => {
     const next = Math.min(Math.max(guests + delta, 2), MAX_GUESTS);
     const opts = buildOptions(next);
-    setFormData((prev) => ({
-      ...prev,
-      members: String(next),
-      // always select the best fit for the new guest count
-      room: opts[0].key,
-    }));
+    setFormData((prev) => ({ ...prev, members: String(next), room: opts[0].key }));
     clearError("members", "room");
   };
 
@@ -514,16 +311,14 @@ const Enquiry = () => {
     clearError("checkin", "checkout");
   };
 
-  // Check these fields as soon as the guest leaves them
   const handleBlur = (e) => {
     const { name, value } = e.target;
-    if (!value) return; // don't nag on an untouched field
+    if (!value) return;
     touched.current[name] = true;
     setErrors((prev) => ({ ...prev, [name]: fieldError(name, value) }));
     if (name === "email") setEmailChecked(true);
   };
 
-  // Replace the typed email with the suggested one
   const applySuggestion = () => {
     setFormData((prev) => ({ ...prev, email: emailSuggestion }));
     clearError("email");
@@ -539,9 +334,7 @@ const Enquiry = () => {
       if (msg) newErrors[f] = msg;
     });
 
-    if (!formData.room) {
-      newErrors.room = "Please select a room type.";
-    }
+    if (!formData.room) newErrors.room = "Please select a room type.";
 
     if (!formData.checkin) {
       newErrors.checkin = "Please select a check-in date.";
@@ -560,6 +353,14 @@ const Enquiry = () => {
     }
 
     if (
+      formData.checkin &&
+      formData.checkout &&
+      hasFullNight(formData.checkin, formData.checkout)
+    ) {
+      newErrors.checkin = "We're full on one of these nights. Please pick other dates.";
+    }
+
+    if (
       !formData.members ||
       Number(formData.members) < 2 ||
       !Number.isInteger(Number(formData.members))
@@ -571,59 +372,46 @@ const Enquiry = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  /* ---------- SUBMIT: validate → confirm email → send ---------- */
-
-  // Step 1: validate the form, then ask the guest to confirm their email
+  /* ---------- SUBMIT ---------- */
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateForm()) return;
     setConfirmOpen(true);
   };
 
-  // Guest spotted a typo: close the sheet and jump to the email field
   const editEmail = () => {
     setConfirmOpen(false);
     setTimeout(() => document.getElementById("email")?.focus(), 50);
   };
 
-  // Step 2: guest confirmed the email, so actually send the enquiry
   const sendEnquiry = async () => {
     setIsSubmitting(true);
-
     try {
-      // Formspree payload (uses _subject; replies go to the "email" field)
       const payload = {
         ...formData,
         email: formData.email.trim(),
-        room: roomLabel(formData.room), // e.g. "2 × 2-Occupancy Room"
+        room: roomLabel(formData.room),
         rooms_count: roomCount(formData.room),
         nights,
         enquiry_type: "Guest House Stay Enquiry",
-        _subject: `New Stay Enquiry from ${formData.name}`,
+        _email: { subject: `New Stay Enquiry from ${formData.name}` },
       };
 
-      await sendToFormspree(payload);
+      await sendToFormspark(payload);
 
-      // Remember the email for the popup before the form resets
       setSentEmail(formData.email.trim());
       setConfirmOpen(false);
       setPopupOpen(true);
 
       touched.current = {};
       setEmailChecked(false);
-      setFormData({
-        ...initialFormData,
-        members: "2",
-        room: buildOptions(2)[0].key,
-      });
+      setFormData({ ...initialFormData, members: "2", room: buildOptions(2)[0].key });
       setErrors({});
       setShowMessage(false);
     } catch (error) {
       console.error("Error submitting enquiry:", error);
       setConfirmOpen(false);
-      setErrors({
-        form: "Something went wrong. Please try again or call us directly.",
-      });
+      setErrors({ form: "Something went wrong. Please try again or call us directly." });
     } finally {
       setIsSubmitting(false);
     }
@@ -640,9 +428,7 @@ const Enquiry = () => {
         <div className="content">
           <section className="intro" aria-labelledby="enquiry-title">
             <span className="eyebrow">✦ KRS Guest House ✦</span>
-            <h1 id="enquiry-title">
-              Check availability
-            </h1>
+            <h1 id="enquiry-title">Check availability</h1>
             <div className="title-line" aria-hidden="true" />
             <p className="description">
               Pick your dates and room. We'll reply with availability shortly.
@@ -658,10 +444,8 @@ const Enquiry = () => {
             <h2 id="stay-enquiry-title" className="sr-only">Stay Enquiry</h2>
 
             <form onSubmit={handleSubmit} className="enquiry-form" noValidate>
-              {/* 1. DATES (opens a calendar sheet) */}
               <fieldset className="block full-width">
                 <legend><span className="step-num">1</span> When are you staying?</legend>
-
                 <button
                   type="button"
                   ref={triggerRef}
@@ -682,11 +466,9 @@ const Enquiry = () => {
                     <strong className={formData.checkout ? "" : "placeholder"}>{prettyDate(formData.checkout)}</strong>
                   </span>
                 </button>
-
                 {dateError && <span className="error" role="alert">{dateError}</span>}
               </fieldset>
 
-              {/* 2. GUESTS */}
               <div className="field full-width">
                 <span className="label-text" id="guests-label">
                   <span className="step-num">2</span> How many guests?
@@ -706,7 +488,6 @@ const Enquiry = () => {
                 {errors.members && <span className="error">{errors.members}</span>}
               </div>
 
-              {/* 3. ROOMS, suggested from guest count */}
               <fieldset className="block full-width">
                 <legend><span className="step-num">3</span> Pick your rooms</legend>
                 <div className="room-options" role="radiogroup">
@@ -728,7 +509,6 @@ const Enquiry = () => {
                         <small>{roomNote(o.key)}</small>
                       </span>
                       <span className={`room-tag ${o.tag === "Best fit" ? "best" : ""}`}>{o.tag}</span>
-
                       {formData.room === o.key && (
                         <div className="room-plans">
                           {keyParts(o.key).flatMap(([count, size]) =>
@@ -744,7 +524,6 @@ const Enquiry = () => {
                 {errors.room && <span className="error">{errors.room}</span>}
               </fieldset>
 
-              {/* 4. CONTACT */}
               <p className="step-title full-width"><span className="step-num">4</span> Your details</p>
               <div className="field">
                 <label htmlFor="name">Full name</label>
@@ -803,7 +582,6 @@ const Enquiry = () => {
                   aria-describedby={errors.email ? "email-error" : undefined}
                 />
                 {errors.email && <span id="email-error" className="error">{errors.email}</span>}
-
                 {!errors.email && emailSuggestion && (
                   <div className="email-suggest" role="status">
                     <span>Did you mean <strong>{emailSuggestion}</strong>?</span>
@@ -812,7 +590,6 @@ const Enquiry = () => {
                     </button>
                   </div>
                 )}
-
                 {!errors.email && !emailSuggestion && (
                   <small className="hint hint-warn">
                     ⚠️ Please double-check your email. Our reply with prices and details will be sent here.
@@ -820,14 +597,9 @@ const Enquiry = () => {
                 )}
               </div>
 
-              {/* OPTIONAL MESSAGE */}
               <div className="field full-width">
                 {!showMessage && !formData.question ? (
-                  <button
-                    type="button"
-                    className="link-button"
-                    onClick={() => setShowMessage(true)}
-                  >
+                  <button type="button" className="link-button" onClick={() => setShowMessage(true)}>
                     + Add a message (optional)
                   </button>
                 ) : (
@@ -847,16 +619,9 @@ const Enquiry = () => {
                 )}
               </div>
 
-              {errors.form && (
-                <div className="form-error" role="alert">{errors.form}</div>
-              )}
+              {errors.form && <div className="form-error" role="alert">{errors.form}</div>}
 
-              <button
-                type="submit"
-                className="submit-button"
-                disabled={isSubmitting}
-                aria-busy={isSubmitting}
-              >
+              <button type="submit" className="submit-button" disabled={isSubmitting} aria-busy={isSubmitting}>
                 <span>{isSubmitting ? "Sending enquiry..." : "Send enquiry"}</span>
               </button>
 
@@ -876,7 +641,6 @@ const Enquiry = () => {
         </div>
       </div>
 
-      {/* CALENDAR SHEET */}
       {calOpen &&
         createPortal(
           <div
@@ -915,38 +679,24 @@ const Enquiry = () => {
           document.body
         )}
 
-      {/* CONFIRM EMAIL */}
       {confirmOpen &&
         createPortal(
           <div
             className="sheet-backdrop"
             onMouseDown={(e) => e.target === e.currentTarget && !isSubmitting && setConfirmOpen(false)}
           >
-            <div
-              className="sheet popup confirm"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="confirm-title"
-            >
+            <div className="sheet popup confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
               <div className="popup-icon confirm-icon" aria-hidden="true">✉️</div>
               <h3 id="confirm-title" className="popup-title">Is this email correct?</h3>
               <p className="popup-lead">
                 Prices, availability and details will be sent <strong>only to this address</strong>:
               </p>
-
               <div className="confirm-email">{formData.email.trim()}</div>
-
               <p className="popup-spam">
                 A small typo means you won't receive our reply. Please read it once more.
               </p>
-
               <div className="confirm-actions">
-                <button
-                  type="button"
-                  className="confirm-edit"
-                  onClick={editEmail}
-                  disabled={isSubmitting}
-                >
+                <button type="button" className="confirm-edit" onClick={editEmail} disabled={isSubmitting}>
                   Edit email
                 </button>
                 <button
@@ -965,28 +715,16 @@ const Enquiry = () => {
           document.body
         )}
 
-      {/* SUCCESS POPUP */}
       {popupOpen &&
         createPortal(
           <div
             className="sheet-backdrop"
             onMouseDown={(e) => e.target === e.currentTarget && setPopupOpen(false)}
           >
-            <div
-              className="sheet popup"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="popup-title"
-            >
-              <button
-                type="button"
-                className="sheet-close popup-x"
-                onClick={() => setPopupOpen(false)}
-                aria-label="Close"
-              >
+            <div className="sheet popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+              <button type="button" className="sheet-close popup-x" onClick={() => setPopupOpen(false)} aria-label="Close">
                 ✕
               </button>
-
               <div className="popup-icon" aria-hidden="true">✓</div>
               <h3 id="popup-title" className="popup-title">Enquiry sent!</h3>
               <p className="popup-lead">
@@ -994,13 +732,11 @@ const Enquiry = () => {
                 {sentEmail && <> at <span className="popup-email">{sentEmail}</span></>}
                 {" "}for all the details.
               </p>
-
               <ul className="popup-list">
                 <li><span aria-hidden="true">💰</span> Room prices</li>
                 <li><span aria-hidden="true">🛏️</span> Availability for your dates</li>
                 <li><span aria-hidden="true">📝</span> How to book and who to contact</li>
               </ul>
-
               <div className="popup-sender">
                 <small>Our reply will come from</small>
                 <a href={`mailto:${GUESTHOUSE_EMAIL}`}>✉️ {GUESTHOUSE_EMAIL}</a>
@@ -1010,18 +746,11 @@ const Enquiry = () => {
                 <strong>{GUESTHOUSE_EMAIL}</strong> as "Not spam".
                 Still nothing after 10 minutes? Please call us.
               </p>
-
               <div className="popup-urgent">
                 <span>Urgent? Call us directly</span>
                 <a href={`tel:${GUESTHOUSE_PHONE}`}>📞 9448734152</a>
               </div>
-
-              <button
-                type="button"
-                ref={doneRef}
-                className="sheet-done popup-done"
-                onClick={() => setPopupOpen(false)}
-              >
+              <button type="button" ref={doneRef} className="sheet-done popup-done" onClick={() => setPopupOpen(false)}>
                 Got it
               </button>
             </div>

@@ -1,0 +1,28 @@
+/* Red = rooms full */
+.sheet .calendar .cal-grid button.cal-day.is-full:not(.is-end) {
+  background: #d93025;
+  color: #fff;
+  border-radius: 8px;
+  cursor: not-allowed;
+}
+
+/* Yellow = filling fast */
+.sheet .calendar .cal-grid button.cal-day.is-filling:not(.is-start):not(.is-end):not(.is-range) {
+  background: #ffd54f;
+  color: #172033;
+  border-radius: 8px;
+}
+
+.cal-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.cal-legend span { display: flex; align-items: center; gap: 6px; }
+.cal-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.dot-full { background: #d93025; }
+.dot-filling { background: #ffd54f; }
