@@ -107,7 +107,7 @@ const Home = () => {
             width="1600"
             height="900"
             loading={selected === 0 ? "eager" : "lazy"}
-            fetchPriority={selected === 0 ? "high" : "auto"}
+            fetchpriority={selected === 0 ? "high" : "auto"}
             decoding="async"
           />
           <div className="home-page-hero-overlay">
